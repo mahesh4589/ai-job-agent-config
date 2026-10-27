@@ -35,6 +35,7 @@ resume:
     topics:
       uploaded: ${RESUME_UPLOADED_TOPIC:resume.uploaded.v1}
       parse-requested: ${RESUME_PARSE_REQUESTED_TOPIC:resume.parse.requested.v1}
+      parse-requested-dlt: ${RESUME_PARSE_REQUESTED_DLT_TOPIC:resume.parse.requested.v1-dlt}
   storage:
     provider: ${RESUME_STORAGE_PROVIDER:local}
     local-root: ${RESUME_STORAGE_ROOT:./data/resumes}

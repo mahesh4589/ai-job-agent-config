@@ -8,7 +8,7 @@ spring:
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
     consumer:
-      group-id: notification-service
+      group-id: ${NOTIFICATION_KAFKA_CONSUMER_GROUP:notification-service}
       auto-offset-reset: earliest
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
@@ -25,7 +25,8 @@ spring:
 app:
   kafka:
     topics:
-      otp-requested: ${OTP_REQUESTED_TOPIC:otp-requested}
+      otp-requested: ${OTP_REQUESTED_TOPIC:otp.requested.v1}
+      user-registered: ${USER_REGISTERED_TOPIC:user.registered.v1}
   mail:
     from: ${MAIL_FROM:no-reply@aijobagent.local}
 

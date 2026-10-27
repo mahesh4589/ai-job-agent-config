@@ -23,6 +23,10 @@ spring:
 
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: ${AUTH_KAFKA_CONSUMER_GROUP:auth-service-audit}
+      auto-offset-reset: earliest
+      enable-auto-commit: false
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
@@ -61,7 +65,8 @@ app:
     refresh-token-ttl-days: ${JWT_REFRESH_TTL_DAYS:30}
   kafka:
     topics:
-      otp-requested: ${OTP_REQUESTED_TOPIC:otp-requested}
+      otp-requested: ${OTP_REQUESTED_TOPIC:otp.requested.v1}
+      user-registered: ${USER_REGISTERED_TOPIC:user.registered.v1}
 
 
 management:
