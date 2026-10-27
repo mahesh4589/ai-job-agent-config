@@ -31,6 +31,16 @@ spring:
               filters:
                 - StripPrefix=1
 
+            - id: job-service-api
+              uri: lb://JOB-SERVICE
+              predicates:
+                - Path=/api/v1/jobs/**
+            - id: job-service-openapi
+              uri: lb://JOB-SERVICE
+              predicates:
+                - Path=/job/v3/api-docs
+              filters:
+                - StripPrefix=1
 springdoc:
   swagger-ui:
     urls:
@@ -38,6 +48,8 @@ springdoc:
         url: /auth/v3/api-docs
       - name: Resume Service
         url: /resume/v3/api-docs
+      - name: Job Service
+        url: /job/v3/api-docs
 
 eureka:
   client:

@@ -1,0 +1,42 @@
+server:
+  port: ${JOB_SERVICE_PORT:8088}
+
+spring:
+  application:
+    name: job-service
+  datasource:
+    url: ${JOB_DB_URL:jdbc:postgresql://localhost:5432/job_db}
+    username: ${JOB_DB_USERNAME:postgres}
+    password: ${JOB_DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+job:
+  kafka:
+    enabled: ${JOB_KAFKA_ENABLED:true}
+    topics:
+      discovered: ${JOB_DISCOVERED_TOPIC:job.discovered.v1}
+  outbox:
+    poll-interval-ms: ${JOB_OUTBOX_POLL_INTERVAL_MS:1000}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_DEFAULT_ZONE:http://localhost:8761/eureka/}
+    register-with-eureka: true
+    fetch-registry: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
