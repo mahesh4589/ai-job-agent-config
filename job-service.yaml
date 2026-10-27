@@ -7,7 +7,7 @@ spring:
   datasource:
     url: ${JOB_DB_URL:jdbc:postgresql://localhost:5432/job_db}
     username: ${JOB_DB_USERNAME:postgres}
-    password: ${JOB_DB_PASSWORD:}
+    password: ${JOB_DB_PASSWORD:${RESUME_DB_PASSWORD}}
   jpa:
     open-in-view: false
     hibernate:
