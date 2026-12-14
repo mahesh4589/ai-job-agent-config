@@ -4,7 +4,6 @@ server:
 spring:
   application:
     name: api-gateway
-
   cloud:
     gateway:
       server:
@@ -30,7 +29,6 @@ spring:
                 - Path=/resume/v3/api-docs
               filters:
                 - StripPrefix=1
-
             - id: job-service-api
               uri: lb://JOB-SERVICE
               predicates:
@@ -41,6 +39,17 @@ spring:
                 - Path=/job/v3/api-docs
               filters:
                 - StripPrefix=1
+            - id: matching-service-api
+              uri: lb://MATCHING-SERVICE
+              predicates:
+                - Path=/api/v1/matches/**
+            - id: matching-service-openapi
+              uri: lb://MATCHING-SERVICE
+              predicates:
+                - Path=/matching/v3/api-docs
+              filters:
+                - StripPrefix=1
+
 springdoc:
   swagger-ui:
     urls:
@@ -50,6 +59,8 @@ springdoc:
         url: /resume/v3/api-docs
       - name: Job Service
         url: /job/v3/api-docs
+      - name: Matching Service
+        url: /matching/v3/api-docs
 
 eureka:
   client:

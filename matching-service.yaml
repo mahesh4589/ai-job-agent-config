@@ -1,0 +1,53 @@
+server:
+  port: ${MATCHING_SERVICE_PORT:8089}
+
+spring:
+  application:
+    name: matching-service
+  datasource:
+    url: ${MATCH_DB_URL:jdbc:postgresql://localhost:5432/matching_db}
+    username: ${MATCH_DB_USERNAME:postgres}
+    password: ${MATCH_DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: ${MATCHING_KAFKA_CONSUMER_GROUP:matching-service}
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+
+matching:
+  kafka:
+    enabled: ${MATCHING_KAFKA_ENABLED:true}
+    topics:
+      resume-parsed: ${RESUME_PARSED_TOPIC:resume.parsed.v1}
+      job-discovered: ${JOB_DISCOVERED_TOPIC:job.discovered.v1}
+      completed: ${JOB_MATCH_COMPLETED_TOPIC:job.match.completed.v1}
+      dlt: ${MATCHING_DLT_TOPIC:matching.events.v1-dlt}
+  outbox:
+    enabled: ${MATCHING_OUTBOX_ENABLED:true}
+    poll-interval-ms: ${MATCHING_OUTBOX_POLL_INTERVAL_MS:1000}
+  publish:
+    minimum-score: ${MATCHING_MINIMUM_PUBLISHED_SCORE:1}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_DEFAULT_ZONE:http://localhost:8761/eureka/}
+    register-with-eureka: true
+    fetch-registry: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus

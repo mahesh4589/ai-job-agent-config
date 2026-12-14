@@ -34,8 +34,8 @@ resume:
     enabled: ${RESUME_KAFKA_ENABLED:true}
     topics:
       uploaded: ${RESUME_UPLOADED_TOPIC:resume.uploaded.v1}
-      parse-requested: ${RESUME_PARSE_REQUESTED_TOPIC:resume.parse.requested.v1}
-      parse-requested-dlt: ${RESUME_PARSE_REQUESTED_DLT_TOPIC:resume.parse.requested.v1-dlt}
+      parsed: ${RESUME_PARSED_TOPIC:resume.parsed.v1}
+      uploaded-dlt: ${RESUME_UPLOADED_DLT_TOPIC:resume.uploaded.v1-dlt}
   storage:
     provider: ${RESUME_STORAGE_PROVIDER:local}
     local-root: ${RESUME_STORAGE_ROOT:./data/resumes}
