@@ -39,6 +39,16 @@ spring:
                 - Path=/job/v3/api-docs
               filters:
                 - StripPrefix=1
+            - id: email-service-api
+              uri: lb://EMAIL-SERVICE
+              predicates:
+                - Path=/api/v1/gmail/**
+            - id: email-service-openapi
+              uri: lb://EMAIL-SERVICE
+              predicates:
+                - Path=/email/v3/api-docs
+              filters:
+                - StripPrefix=1
             - id: matching-service-api
               uri: lb://MATCHING-SERVICE
               predicates:
@@ -59,6 +69,8 @@ springdoc:
         url: /resume/v3/api-docs
       - name: Job Service
         url: /job/v3/api-docs
+      - name: Email Service
+        url: /email/v3/api-docs
       - name: Matching Service
         url: /matching/v3/api-docs
 
@@ -74,3 +86,4 @@ management:
     web:
       exposure:
         include: health,info,prometheus
+
